@@ -1,0 +1,7 @@
+{
+  "supportsHttpsTrafficOnly": false,
+  "minimumTlsVersion": "TLS1_0",
+  "allowBlobPublicAccess": true,
+  "publicNetworkAccess": "Enabled",
+  "allowSharedKeyAccess": true
+}
