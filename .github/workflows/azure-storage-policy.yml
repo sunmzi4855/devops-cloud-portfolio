@@ -1,0 +1,27 @@
+name: Azure storage policy lab
+on:
+  push:
+    paths:
+      - 'labs/azure-storage-policy/**'
+      - '.github/workflows/azure-storage-policy.yml'
+  pull_request:
+    paths:
+      - 'labs/azure-storage-policy/**'
+      - '.github/workflows/azure-storage-policy.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  policy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    defaults:
+      run:
+        working-directory: labs/azure-storage-policy
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m unittest -v
+      - run: python policy.py secure.json
