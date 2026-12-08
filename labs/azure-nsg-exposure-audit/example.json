@@ -1,0 +1,16 @@
+{
+  "properties": {
+    "securityRules": [
+      {
+        "name": "demo-public-ssh",
+        "properties": {
+          "direction": "Inbound",
+          "access": "Allow",
+          "protocol": "Tcp",
+          "sourceAddressPrefix": "Internet",
+          "destinationPortRange": "22"
+        }
+      }
+    ]
+  }
+}
